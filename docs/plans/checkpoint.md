@@ -54,8 +54,8 @@ Started 2026-11-21. Two workstreams: integrate three newly supplied PDFs, and sh
 
 ## 2026-11-23 · Site rebuild
 
-Spec: `docs/superpowers/specs/2026-11-23-chairs-site-rebuild-design.md`
-Plan: `docs/superpowers/plans/2026-11-23-chairs-site-rebuild.md`
+Spec: `docs/plans/site-rebuild-design.md`
+Plan: `docs/plans/site-rebuild-plan.md`
 
 | # | Deliverable | Status |
 |---|---|---|

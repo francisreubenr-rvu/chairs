@@ -1,34 +1,21 @@
-# Chairs
+<p align="center">
+  <a href="https://chairs-xi.vercel.app"><img src="docs/images/cover.webp" alt="Chairs, a training programme in how a committee actually works, argued from primary sources." width="100%"></a>
+</p>
 
-The Advanced Diplomat Cohort programme for Diplomathon Global. Six taught modules, a portfolio library, and a presentation deck, all generated from one source per module.
+Chairs is the Advanced Diplomat Cohort programme for Diplomathon Global. It teaches delegates how a committee works, in six modules you can read alone or present live. Every line says which source document it came from.
 
-**Live:** https://chairs-xi.vercel.app
-**Deck:** https://chairs-xi.vercel.app/deck/
-**Library:** https://chairs-xi.vercel.app/library/
+**[Read the programme](https://chairs-xi.vercel.app)** · **[Open the deck](https://chairs-xi.vercel.app/deck/)** · **[Browse the library](https://chairs-xi.vercel.app/library/)**
 
-## Pages
-
-| Route | What it is |
+| Read it | In any of seven themes |
 |---|---|
-| `/` | Programme cover and contents |
-| `/modules/rules-of-procedure/` | Module 1 reader |
-| `/modules/effective-communication/` | Module 2 reader |
-| `/modules/design-thinking/` | Module 3 reader |
-| `/modules/entrepreneurship/` | Module 4 reader |
-| `/modules/major-events/` | Module 5 reader |
-| `/modules/company-portfolio/` | Module 6 reader |
-| `/library/` | Eleven portfolios, sources and laws to cite, filterable by committee |
-| `/deck/` | The presentation deck, self-contained and offline capable |
+| ![The Rules of Procedure module in the Paper theme](docs/images/module.webp) | ![The same module in the Blueprint theme](docs/images/blueprint.webp) |
 
-## Reading themes
+## What's in it
 
-Seven themes are available on every page from the header: Paper, Neobrutalism, Max brutalism, Claymorphism, Glassmorphism, Blueprint and Risograph. The choice is stored in `localStorage` as `chairs-theme` and applied before first paint, so there is no flash of the wrong theme. The presentation deck keeps its own theme toggle.
-
-Theme accents that would fall below 4.5:1 at small sizes were darkened for the reading surface: Max brutalism, Claymorphism and Risograph use a text-safe accent while keeping the brighter brand colour for fills.
-
-## Typography
-
-Reading copy is set at 1.18rem (about 19px) with a 72-character measure and 1.68 line height. Section headings run from 1.78rem to 2.55rem, and module titles to 3.9rem. The scale is deliberately larger than a marketing site because this is a learning surface read at length.
+- **Six modules,** each on a page of its own with a contents list.
+- **A 116-slide deck** in one file that works offline.
+- **A library of eleven portfolios** with the sources and laws to cite, filtered by committee.
+- **Search** across everything, from any page.
 
 ## The programme
 
@@ -48,7 +35,7 @@ Deck total: 116 slides. Reading pages: 104 taught sections, plus eleven portfoli
 
 Module 1 is procedure only. Research, sourcing and company portfolio work sit in Module 6, where they belong.
 
-## Provenance
+## Where each line comes from
 
 Every line on a slide is tagged:
 
@@ -58,34 +45,19 @@ Every line on a slide is tagged:
 
 The Portfolio Library is reference material, kept out of the taught sequence.
 
-## Build
+## Run it
 
-The site has no runtime dependencies. Content lives in `content/`, presentation and reading styles in `src/`, and `build.mjs` generates `dist/`.
+You only need Node.js. There is nothing to install.
 
-```
-node build.mjs     # generate dist/
-npm test           # build, then validate counts, headings, links and anchors
-```
-
-Vercel runs `node build.mjs` and serves `dist/`.
-
-```text
-content/
-  site.json                  programme metadata, module outcomes and notes
-  parts/*.html               slides in presentation order, one file per module
-  library/portfolios.json    eleven portfolio records
-src/
-  tokens.css                 colour and type tokens
-  deck.css                   presentation styles
-  deck.js                    presentation interactions
-  deck-shell.html            deck chrome with a content placeholder
-  site.css                   reading-surface styles
-  site.js                    navigation, search, library filter
-build.mjs                    generator and validator
-tests/site.test.mjs          build and link validation
+```bash
+git clone https://github.com/francisreubenr-rvu/chairs.git
+cd chairs
+node build.mjs                          # writes the site to dist/
+npm test                                # checks slides, headings, links and anchors
+python3 -m http.server 8000 -d dist     # then open http://localhost:8000
 ```
 
-The deck is generated as one self-contained HTML file: inline styles, inline script, images as data URIs, its own manifest and service worker under `/deck/`. The reading pages share `/assets/site.css` and reference the eight photographs as files.
+Vercel runs `node build.mjs` on every push and serves `dist/`.
 
 ## Deck controls
 
@@ -104,16 +76,16 @@ The deck is generated as one self-contained HTML file: inline styles, inline scr
 
 Slide state, theme and sound choice are remembered per browser. Slides are linkable as `#s42`. Phones below 900px scroll the slide body rather than shrinking the canvas.
 
-## Accessibility
+## Files
 
-One `h1` per page, landmarks, a skip link, visible focus, labelled dialogs and 44px primary touch targets. Theme text colours are checked at 4.5:1 or better at body size, including the darkened accents. Motion respects `prefers-reduced-motion`.
+```text
+content/parts/        the slides, one file per module
+content/library/      the eleven portfolios
+content/site.json     programme details and module outcomes
+src/                  styles and scripts for the pages and the deck
+build.mjs             turns content into the site and the deck
+tests/                checks on the finished site
+docs/                 design notes, rebuild plans and pictures
+```
 
-## Images
-
-Eight historical photographs in Module 5, all public domain or CC BY-SA, credited on the slide and sourced from Wikimedia Commons. The deck inlines them; readers load them from `/assets/img/`.
-
-## Notes
-
-- Root deep links are preserved: `/#s42` forwards to `/deck/#s42`.
-- The previous root-scope service worker is unregistered when the new home page loads, so returning visitors get the site rather than a cached deck.
-- The pre-rebuild single-file deck remains in git history.
+[Design notes](docs/design-notes.md) cover the themes, type, accessibility and photo credits.
